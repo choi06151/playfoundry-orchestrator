@@ -1,0 +1,5 @@
+# Core home, tokens, databases, studio outputs, run records
+Workspace/
+__pycache__/
+*.pyc
+config/orchestrator.local.json

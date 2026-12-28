@@ -1,0 +1,16 @@
+{
+  "core_root": "../코어 파이프라인",
+  "core_home": "Workspace/core",
+  "port": 8711,
+  "studios": [
+    {"id": "research-lab", "adapter": "research", "root_path": "../시장조사용 파이프라인"},
+    {"id": "art-studio", "adapter": "art", "root_path": "../AI 애셋 생성 파이프라인"},
+    {"id": "world-studio", "adapter": "world", "root_path": "../레벨 디자인 생성용 파이프 라인"},
+    {"id": "design-studio", "root_path": "../게임 디자인 파이프라인", "options": {"env": {"DESIGNSTUDIO_DB": "{core_workspace}/studios/design/design.db"}}},
+    {"id": "development-studio", "root_path": "../게임 개발 파이프라인"},
+    {"id": "ui-studio", "root_path": "../게임 UI 파이프라인"},
+    {"id": "audio-studio", "root_path": "../AI 오디오 파이프라인"}
+  ],
+  "expected_studios": {"qa": "../AI QA 파이프라인", "marketing": "../AI 마카팅 파이프라인"},
+  "limits": {"max_repair_rounds": 1, "run_timeout_seconds": 1800}
+}

@@ -1,0 +1,425 @@
+{
+ "project_id": "",
+ "title": "Beam Lab",
+ "genre": [
+  "incremental"
+ ],
+ "target_platforms": [
+  "Windows"
+ ],
+ "target_markets": [
+  "US"
+ ],
+ "target_engine": "Unity",
+ "team_size": 1,
+ "development_weeks": 8,
+ "hours_per_week": 40,
+ "mechanics": [
+  "modular_parts",
+  "upgrade"
+ ],
+ "vision": {
+  "pitch": "레이저를 개조한다",
+  "player_fantasy": "발명가",
+  "core_fun": "조합 실험",
+  "pillars": [
+   {
+    "id": "experiment",
+    "name": "실험",
+    "description": "바꾸면 달라진다"
+   },
+   {
+    "id": "clear",
+    "name": "명료",
+    "description": "왜인지 보인다"
+   }
+  ],
+  "players": [
+   {
+    "name": "증분 팬",
+    "motivation": "성장",
+    "session_minutes": 15
+   }
+  ],
+  "core_loop": [
+   {
+    "id": "aim",
+    "action": "겨눈다"
+   },
+   {
+    "id": "shoot",
+    "action": "쏜다"
+   },
+   {
+    "id": "tune",
+    "action": "고친다",
+    "decision": "무엇을 바꿀까"
+   }
+  ],
+  "meta_loop": [
+   {
+    "id": "unlock",
+    "action": "연다"
+   },
+   {
+    "id": "retry",
+    "action": "다시 한다"
+   }
+  ],
+  "not_doing": [
+   "멀티플레이"
+  ]
+ },
+ "systems": [
+  {
+   "id": "combat",
+   "name": "전투",
+   "kind": "combat",
+   "purpose": "적을 부순다",
+   "pillar": "clear",
+   "rules": [
+    "초당 피해 = attack"
+   ],
+   "acceptance": [
+    {
+     "id": "a1",
+     "given": "적이 있다",
+     "when": "쏜다",
+     "then": "피해가 들어간다"
+    }
+   ],
+   "edge_cases": [
+    "적이 없을 때 쏜다"
+   ]
+  },
+  {
+   "id": "parts",
+   "name": "부품",
+   "kind": "modular_parts",
+   "purpose": "바꾼다",
+   "pillar": "experiment",
+   "rules": [
+    "칸마다 하나"
+   ],
+   "depends_on": [
+    "combat"
+   ],
+   "acceptance": [
+    {
+     "id": "a1",
+     "given": "적이 있다",
+     "when": "쏜다",
+     "then": "피해가 들어간다"
+    }
+   ],
+   "balance": [
+    {
+     "name": "강화 비용 배수",
+     "path": "growth.upgrades.power.cost_growth",
+     "value": 1.15
+    }
+   ]
+  }
+ ],
+ "graph": {
+  "nodes": [
+   {
+    "id": "combat",
+    "kind": "system",
+    "label": "전투",
+    "start": true
+   },
+   {
+    "id": "gold",
+    "kind": "resource",
+    "label": "골드"
+   },
+   {
+    "id": "parts",
+    "kind": "system",
+    "label": "부품",
+    "start": true
+   },
+   {
+    "id": "pick",
+    "kind": "decision",
+    "label": "부품 고르기",
+    "start": true
+   }
+  ],
+  "edges": [
+   {
+    "source": "combat",
+    "target": "gold",
+    "kind": "produces"
+   },
+   {
+    "source": "parts",
+    "target": "gold",
+    "kind": "consumes"
+   },
+   {
+    "source": "parts",
+    "target": "combat",
+    "kind": "increases"
+   },
+   {
+    "source": "pick",
+    "target": "parts",
+    "kind": "decides"
+   }
+  ]
+ },
+ "simulations": {
+  "growth": {
+   "horizon_minutes": 30,
+   "stats": {
+    "attack": 10,
+    "click_damage": 1
+   },
+   "players": [
+    {
+     "id": "p",
+     "clicks_per_s": 1
+    }
+   ],
+   "upgrades": [
+    {
+     "id": "power",
+     "cost_base": 10,
+     "cost_growth": 1.15,
+     "effects": [
+      {
+       "stat": "attack",
+       "value": 5
+      }
+     ],
+     "tags": [
+      "attack"
+     ]
+    }
+   ],
+   "stages": {
+    "hp_base": 20,
+    "hp_growth": 1.18,
+    "reward_base": 2,
+    "reward_growth": 1.12
+   }
+  }
+ },
+ "production": {
+  "content": [
+   {
+    "id": "stage",
+    "name": "단계",
+    "count": 8,
+    "minutes_each": 5,
+    "make_hours_each": 2
+   }
+  ],
+  "levels": [
+   {
+    "id": "arena",
+    "name": "Arena",
+    "map_type": "combat_arena",
+    "intent": "시험",
+    "dimension": "3D",
+    "camera": "top_down",
+    "theme": "lab",
+    "playtime_minutes": 5
+   }
+  ],
+  "player_ability": {},
+  "art_style": "neon",
+  "art_rationale": "잘 보인다",
+  "assets": [
+   {
+    "id": "turret",
+    "name": "Laser_Turret",
+    "kind": "prop",
+    "pipeline": "3D",
+    "description": "포탑",
+    "priority": "must",
+    "phase": "mvp",
+    "hours_each": 6
+   },
+   {
+    "id": "spark",
+    "name": "Spark_Fx",
+    "kind": "vfx",
+    "pipeline": "2D",
+    "description": "불꽃",
+    "priority": "should",
+    "phase": "mvp",
+    "hours_each": 3
+   }
+  ],
+  "screens": [
+   {
+    "id": "main",
+    "name": "전투",
+    "purpose": "한다",
+    "shows": [
+     "적"
+    ],
+    "actions": [
+     "쏘기"
+    ]
+   }
+  ],
+  "onboarding": [
+   "바로 쏜다"
+  ],
+  "sounds": [
+   {
+    "id": "s1",
+    "event": "발사",
+    "kind": "sfx",
+    "description": "짧게"
+   }
+  ]
+ },
+ "plan": {
+  "features": [
+   {
+    "id": "shoot",
+    "name": "shoot",
+    "systems": [
+     "combat"
+    ],
+    "work": "code",
+    "priority": "must",
+    "release": "prototype",
+    "hours_low": 8.399999999999999,
+    "hours_likely": 12,
+    "hours_high": 19.200000000000003,
+    "depends_on": [],
+    "value": 4
+   },
+   {
+    "id": "swap",
+    "name": "swap",
+    "systems": [
+     "parts"
+    ],
+    "work": "code",
+    "priority": "must",
+    "release": "prototype",
+    "hours_low": 9.799999999999999,
+    "hours_likely": 14,
+    "hours_high": 22.400000000000002,
+    "depends_on": [
+     "shoot"
+    ],
+    "value": 4
+   },
+   {
+    "id": "art_basic",
+    "name": "art_basic",
+    "systems": [
+     "combat"
+    ],
+    "work": "art",
+    "priority": "must",
+    "release": "mvp",
+    "hours_low": 14.0,
+    "hours_likely": 20,
+    "hours_high": 32.0,
+    "depends_on": [],
+    "value": 4
+   },
+   {
+    "id": "levels",
+    "name": "levels",
+    "systems": [
+     "combat"
+    ],
+    "work": "content",
+    "priority": "must",
+    "release": "mvp",
+    "hours_low": 11.2,
+    "hours_likely": 16,
+    "hours_high": 25.6,
+    "depends_on": [
+     "shoot"
+    ],
+    "value": 4
+   },
+   {
+    "id": "test",
+    "name": "test",
+    "systems": [
+     "combat"
+    ],
+    "work": "qa",
+    "priority": "must",
+    "release": "mvp",
+    "hours_low": 8.399999999999999,
+    "hours_likely": 12,
+    "hours_high": 19.200000000000003,
+    "depends_on": [
+     "swap"
+    ],
+    "value": 4
+   },
+   {
+    "id": "extra",
+    "name": "extra",
+    "systems": [
+     "parts"
+    ],
+    "work": "code",
+    "priority": "could",
+    "release": "full",
+    "hours_low": 21.0,
+    "hours_likely": 30,
+    "hours_high": 48.0,
+    "depends_on": [
+     "swap"
+    ],
+    "value": 4
+   }
+  ],
+  "risks": [
+   {
+    "id": "r1",
+    "risk": "조합이 한쪽으로 쏠린다",
+    "probability": 4,
+    "impact": 4,
+    "early_sign": "한 빌드만 쓴다",
+    "mitigation": "상황을 나눈다"
+   }
+  ],
+  "prototype": {
+   "question": "부품이 더 재미있나",
+   "build": [
+    "발사"
+   ],
+   "variants": [
+    "숫자 강화",
+    "부품 교체"
+   ],
+   "measure": [
+    "다시 하고 싶은지"
+   ],
+   "max_days": 5
+  },
+  "monetization": [
+   {
+    "model": "premium",
+    "fit": 4,
+    "why": "단순하다",
+    "effect_on_balance": "없음",
+    "running_cost": "낮음",
+    "chosen": true
+   },
+   {
+    "model": "gacha",
+    "fit": 1,
+    "why": "맞지 않다",
+    "effect_on_balance": "크다",
+    "running_cost": "높음"
+   }
+  ]
+ }
+}

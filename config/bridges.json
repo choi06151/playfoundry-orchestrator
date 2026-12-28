@@ -1,0 +1,12 @@
+{
+ "_comment": "Where a studio's declared inputs do not meet what another studio produces. mode: artifact = pass the artifact id; path = put its file path into the input; json = put its content into the input. Remove an entry when the studios agree on a type.",
+ "development.analyze_game_spec": [
+  {"field": "spec", "from": "spec", "artifact_type": "design-studio.game_design", "mode": "path", "gap": "Development declares role 'spec' as game_specification but reads Design Studio's own design_spec.json (schema_version 1.x)"}],
+ "development.create_implementation_plan": [
+  {"field": "spec", "from": "spec", "artifact_type": "design-studio.game_design", "mode": "path", "gap": "same as development.analyze_game_spec"}],
+ "development.build_prototype": [
+  {"field": "spec", "from": "spec", "artifact_type": "design-studio.game_design", "mode": "path", "gap": "same as development.analyze_game_spec"}],
+ "audio.create_specification": [
+  {"field": "design_spec", "from": "spec", "artifact_type": "game_specification", "mode": "json", "gap": "Audio declares role 'design_spec' as game_spec or data; Design produces game_specification"},
+  {"field": "design_audio", "from": "spec", "artifact_type": "design-studio.audio_requirements", "mode": "json", "gap": "Audio declares audio_requirements; Design produces design-studio.audio_requirements"}]
+}
